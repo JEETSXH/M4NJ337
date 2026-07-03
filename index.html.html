@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEETSXH — From Vision to Legacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:        #080C18;
+      --navy-mid:    #10152A;
+      --gold:        #C9A84C;
+      --gold-light:  #E2C97A;
+      --gold-dim:    rgba(201,168,76,0.14);
+      --cream:       #F5EDD9;
+      --warm-white:  #FDFBF6;
+      --text-dark:   #1A1824;
+      --text-mid:    #4A4568;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--warm-white);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Ambient radial glow behind the name */
+    .hero-glow {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-bg-letter {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(300px, 55vw, 720px);
+      font-weight: 700;
+      color: rgba(201,168,76,0.035);
+      line-height: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.38em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      opacity: 0.5;
+    }
+    .hero-eyebrow::before { margin-right: 16px; }
+    .hero-eyebrow::after  { margin-left:  16px; }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(74px, 15vw, 200px);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 0.7s;
+    }
+
+    .hero-name .outlined {
+      -webkit-text-stroke: 1px rgba(201,168,76,0.7);
+      color: transparent;
+    }
+
+    .hero-name .solid {
+      color: var(--warm-white);
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 36px 0;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.3s;
+    }
+
+    .hero-divider-line {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .hero-divider-line.right {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .hero-divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.8vw, 30px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: rgba(253,251,246,0.65);
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.6s;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 2.2s;
+      color: rgba(201,168,76,0.5);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulseDown 2s ease-in-out infinite 2.5s;
+    }
+
+    /* ============================================================
+       STORY
+    ============================================================ */
+    .story {
+      background: var(--cream);
+      color: var(--text-dark);
+      padding: 130px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-watermark {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 520px;
+      font-weight: 700;
+      color: rgba(26,24,36,0.04);
+      line-height: 1;
+      right: -60px;
+      top: -60px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .story-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .story-left { position: relative; }
+
+    .story-bar {
+      width: 3px;
+      height: 72px;
+      background: var(--gold);
+      position: absolute;
+      left: -28px;
+      top: 4px;
+    }
+
+    .story-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .story-pullquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4.5vw, 60px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 40px;
+    }
+
+    .story-pullquote em {
+      color: #9A7030;
+      font-style: normal;
+    }
+
+    .story-aside {
+      margin-top: 48px;
+      padding: 28px 32px;
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .story-aside-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+
+    .story-right { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+
+    .story-p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+
+    .story-p strong { color: var(--text-dark); font-weight: 600; }
+
+    /* ============================================================
+       PILLARS — MISSION & VISION
+    ============================================================ */
+    .pillars {
+      background: var(--navy-mid);
+      padding: 130px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillars::before, .pillars::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .pillars::before { top: 0; }
+    .pillars::after  { bottom: 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--warm-white);
+    }
+
+    .pillars-inner { max-width: 1160px; margin: 0 auto; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .pillar-card {
+      border: 1px solid rgba(201,168,76,0.22);
+      padding: 60px 52px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(201,168,76,0.55);
+      background: rgba(201,168,76,0.03);
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .pillar-ghost {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 220px;
+      font-weight: 700;
+      color: rgba(201,168,76,0.05);
+      right: -20px;
+      bottom: -40px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pillar-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .pillar-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(21px, 2.2vw, 28px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--warm-white);
+    }
+
+    /* ============================================================
+       CORE VALUES
+    ============================================================ */
+    .values {
+      background: var(--navy);
+      padding: 130px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .values-inner { max-width: 1160px; margin: 0 auto; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(201,168,76,0.1);
+      margin-top: 80px;
+    }
+
+    .value-cell {
+      padding: 44px 32px;
+      border-right: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      transition: background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-cell:nth-child(4n)  { border-right: none; }
+    .value-cell:nth-child(n+5) { border-bottom: none; }
+
+    .value-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(201,168,76,0.06);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .value-cell:hover::after { opacity: 1; }
+
+    .value-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--gold);
+      opacity: 0.45;
+      display: block;
+      margin-bottom: 18px;
+      letter-spacing: 0.1em;
+    }
+
+    .value-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--warm-white);
+    }
+
+    /* ============================================================
+       MOTTO
+    ============================================================ */
+    .motto {
+      background: var(--navy-mid);
+      padding: 150px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .motto::before, .motto::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .motto::before { top: 0; }
+    .motto::after  { bottom: 0; }
+
+    .motto-bg {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(200px, 40vw, 500px);
+      font-weight: 700;
+      color: rgba(201,168,76,0.025);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .motto-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .motto-tag::before, .motto-tag::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .motto-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 5vw, 66px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--warm-white);
+      max-width: 950px;
+      margin: 0 auto 52px;
+    }
+
+    .motto-quote span { color: var(--gold-light); }
+
+    .motto-sig {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: rgba(201,168,76,0.45);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       CLOSING CTA
+    ============================================================ */
+    .closing {
+      background: var(--cream);
+      color: var(--text-dark);
+      padding: 130px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-wm {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 400px;
+      font-weight: 700;
+      color: rgba(26,24,36,0.04);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .closing-inner { max-width: 760px; margin: 0 auto; position: relative; }
+
+    .closing-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      color: #9A7030;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .closing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5.5vw, 70px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+
+    .closing-sub {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 56px;
+    }
+
+    .closing-btn {
+      display: inline-block;
+      padding: 18px 60px;
+      border: 1px solid #9A7030;
+      color: var(--text-dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      background: transparent;
+    }
+
+    .closing-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      padding: 64px 48px;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-line {
+      width: 48px;
+      height: 1px;
+      background: rgba(201,168,76,0.3);
+      margin: 0 auto 16px;
+    }
+
+    .footer-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: rgba(253,251,246,0.25);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes pulseDown {
+      0%, 100% { transform: scaleY(1);   opacity: 0.5; }
+      50%       { transform: scaleY(0.6); opacity: 1;   }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 960px) {
+      .story-inner { grid-template-columns: 1fr; gap: 56px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .values-grid  { grid-template-columns: repeat(2, 1fr); }
+      .value-cell:nth-child(4n)  { border-right: 1px solid rgba(201,168,76,0.1); }
+      .value-cell:nth-child(2n)  { border-right: none; }
+      .value-cell:nth-child(n+7) { border-bottom: none; }
+    }
+
+    @media (max-width: 600px) {
+      .story, .pillars, .values, .motto, .closing { padding: 80px 24px; }
+      .values-grid  { grid-template-columns: 1fr; }
+      .value-cell   { border-right: none; }
+      .value-cell:nth-child(n+8) { border-bottom: none; }
+      .story-bar    { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-bg-letter">J</div>
+
+  <p class="hero-eyebrow">The JEETSXH Story</p>
+
+  <h1 class="hero-name">
+    <span class="solid">JEET</span><span class="outlined">SXH</span>
+  </h1>
+
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-diamond"></div>
+    <div class="hero-divider-line right"></div>
+  </div>
+
+  <p class="hero-tagline">From Vision to Legacy</p>
+
+  <a class="hero-scroll" href="#story">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </a>
+</section>
+
+<!-- ============================================================
+     STORY
+============================================================ -->
+<section class="story" id="story">
+  <div class="story-watermark">J</div>
+  <div class="story-inner">
+
+    <div class="story-left reveal">
+      <div class="story-bar"></div>
+      <p class="story-label">The Origin</p>
+      <h2 class="story-pullquote">
+        Built from <em>ambition</em>,<br>not privilege.
+      </h2>
+      <p class="story-pullquote" style="font-size: clamp(24px, 2.8vw, 40px); margin-bottom: 0;">
+        Every setback became <em>fuel</em>.
+      </p>
+      <div class="story-aside">
+        <p class="story-aside-text">"Some people chase opportunities. Others create them."</p>
+      </div>
+    </div>
+
+    <div class="story-right reveal" style="transition-delay:.18s">
+      <p class="story-p">JEETSXH is more than a name — it represents <strong>discipline, innovation, and the relentless pursuit of excellence</strong>. Starting with nothing but a dream and an unwavering belief, the JEETSXH journey proves what happens when vision meets consistent execution.</p>
+      <p class="story-p">Instead of following trends, JEETSXH focused on creating brands with purpose, premium quality, and long-term value — spanning e-commerce, wellness, fitness, fashion, lifestyle, and spiritual products.</p>
+      <p class="story-p">Every product, every campaign, every customer experience is designed with one goal: <strong>to deliver premium value without compromise</strong>. True entrepreneurship isn't about making money — it's about solving problems, creating opportunities, and leaving a legacy.</p>
+      <p class="story-p">Today, JEETSXH continues to prove that <strong>ordinary beginnings can lead to extraordinary outcomes</strong> — that consistency beats talent when talent fails to work hard.</p>
+      <p class="story-p">The journey has built more than companies. It has built a legacy of innovation, integrity, leadership, and limitless ambition.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     MISSION & VISION
+============================================================ -->
+<section class="pillars" id="pillars">
+  <div class="pillars-inner">
+    <div class="section-head">
+      <p class="section-eyebrow reveal">Purpose &amp; Direction</p>
+      <h2 class="section-title reveal" style="transition-delay:.12s">The North Star</h2>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card reveal" style="transition-delay:.2s">
+        <div class="pillar-ghost">M</div>
+        <p class="pillar-tag">Mission</p>
+        <p class="pillar-body">To build globally respected brands that improve lives, inspire confidence, and set new standards of quality across every industry they enter.</p>
+      </div>
+      <div class="pillar-card reveal" style="transition-delay:.32s">
+        <div class="pillar-ghost">V</div>
+        <p class="pillar-tag">Vision</p>
+        <p class="pillar-body">To become one of the world's most influential entrepreneurs — creating timeless brands, empowering millions, and leaving a legacy that inspires generations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CORE VALUES
+============================================================ -->
+<section class="values" id="values">
+  <div class="values-inner">
+    <div class="section-head">
+      <p class="section-eyebrow reveal">What We Stand For</p>
+      <h2 class="section-title reveal" style="transition-delay:.12s">Core Values</h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-cell reveal" style="transition-delay:.08s">
+        <span class="value-num">01</span>
+        <p class="value-text">Excellence in everything.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.14s">
+        <span class="value-num">02</span>
+        <p class="value-text">Innovation without limits.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.20s">
+        <span class="value-num">03</span>
+        <p class="value-text">Integrity above profit.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.26s">
+        <span class="value-num">04</span>
+        <p class="value-text">Customer-first thinking.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.32s">
+        <span class="value-num">05</span>
+        <p class="value-text">Lifelong learning.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.38s">
+        <span class="value-num">06</span>
+        <p class="value-text">Consistent execution.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.44s">
+        <span class="value-num">07</span>
+        <p class="value-text">Faith, discipline &amp; resilience.</p>
+      </div>
+      <div class="value-cell reveal" style="transition-delay:.50s">
+        <span class="value-num">08</span>
+        <p class="value-text">Building for generations, not trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PERSONAL MOTTO
+============================================================ -->
+<section class="motto" id="motto">
+  <div class="motto-bg">JEETSXH</div>
+
+  <p class="motto-tag reveal">Personal Motto</p>
+
+  <blockquote class="motto-quote reveal" style="transition-delay:.18s">
+    "Dream Without Limits.<br>
+    <span>Build Without Fear.</span><br>
+    Lead With Purpose.<br>
+    <span>Leave a Legacy.</span>"
+  </blockquote>
+
+  <p class="motto-sig reveal" style="transition-delay:.36s">— JEETSXH</p>
+</section>
+
+<!-- ============================================================
+     CLOSING CTA
+============================================================ -->
+<section class="closing" id="closing">
+  <div class="closing-wm">J</div>
+  <div class="closing-inner">
+    <p class="closing-tag reveal">The Road Ahead</p>
+    <h2 class="closing-title reveal" style="transition-delay:.12s">
+      The journey has<br>only just begun.
+    </h2>
+    <p class="closing-sub reveal" style="transition-delay:.24s">
+      JEETSXH is building more than companies — a legacy of innovation, integrity, leadership, and limitless ambition. Follow a journey that is redefining what entrepreneurship means for a new generation of dreamers and builders.
+    </p>
+    <a href="#" class="closing-btn reveal" style="transition-delay:.36s">Follow the Journey</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <p class="footer-name reveal">JEETSXH</p>
+  <div class="footer-line"></div>
+  <p class="footer-sub reveal" style="transition-delay:.1s">From Vision to Legacy &nbsp;·&nbsp; Building for Generations</p>
+</footer>
+
+<script>
+  /* ---- GOLD PARTICLE CANVAS ---- */
+  (function () {
+    const canvas = document.getElementById('particles');
+    const ctx    = canvas.getContext('2d');
+    let   W, H, particles = [];
+
+    function resize () {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function Particle () { this.reset(true); }
+    Particle.prototype.reset = function (init) {
+      this.x      = Math.random() * W;
+      this.y      = init ? Math.random() * H : H + 4;
+      this.r      = Math.random() * 1.4 + 0.4;
+      this.vx     = (Math.random() - 0.5) * 0.3;
+      this.vy     = -(Math.random() * 0.55 + 0.15);
+      this.alpha  = Math.random() * 0.55 + 0.1;
+      this.life   = 0;
+      this.maxLife = (Math.random() * 280 + 160) | 0;
+    };
+    Particle.prototype.step = function () {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.life++;
+      if (this.life > this.maxLife || this.y < -6) this.reset(false);
+    };
+    Particle.prototype.draw = function () {
+      const t = this.life / this.maxLife;
+      const f = t < 0.12 ? t / 0.12 : t > 0.78 ? (1 - t) / 0.22 : 1;
+      ctx.save();
+      ctx.globalAlpha = this.alpha * f;
+      ctx.fillStyle   = '#C9A84C';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    for (let i = 0; i < 90; i++) particles.push(new Particle());
+
+    (function loop () {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.step(); p.draw(); });
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---- SCROLL REVEAL ---- */
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    const io  = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+
+</body>
+</html>
